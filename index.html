@@ -1,21 +1,383 @@
-.logo-wrap {
-  margin-top: 6px;
-  width: 220px;
-  height: 150px;
-  display: grid;
-  place-items: center;
-  overflow: visible;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-}
+<!doctype html>
+<html lang="ne">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>काफिया शब्दकोश — गजल यात्रा</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://englishyatra55.github.io/nepali-kafiya/" />
+  <meta property="og:title" content="काफिया शब्दकोश — गजल यात्रा" />
+  <meta property="og:description" content="नेपाली गजलको काफिया अनुसार शब्द खोज्नुहोस् — विस्तारित अर्थसहित। Rhyme &amp; Smile." />
+  <meta property="og:image" content="https://englishyatra55.github.io/nepali-kafiya/org-logo.png.png" />
+  <meta property="og:image:alt" content="गजल यात्रा — काफिया शब्दकोश" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --outer-left: #b59f7d;
+      --outer-right: #b2877c;
+      --paper: #f7ece0;
+      --paper-hi: #fffaf4;
+      --ink: #2a201b;
+      --muted: #6c5950;
+      --line: #3a2b24;
+      --line-soft: rgba(58, 43, 36, 0.16);
+      --accent: #b84a39;
+      --accent-deep: #963829;
+      --accent-soft: rgba(184, 74, 57, 0.11);
+      --gold: #a57c47;
+      --shadow: 0 16px 36px rgba(42, 32, 27, 0.15);
+    }
 
-.logo-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transform: none;
-  filter: drop-shadow(0 5px 10px rgba(42, 32, 27, 0.14));
-  display: block;
-}
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: "Mukta", "Noto Serif Devanagari", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 14% 6%, rgba(255, 246, 229, 0.42), transparent 44%),
+        radial-gradient(circle at 88% 92%, rgba(150, 56, 41, 0.16), transparent 48%),
+        linear-gradient(128deg, var(--outer-left) 0%, #b69680 50%, var(--outer-right) 100%);
+      padding: 12px 12px 32px;
+    }
+
+    .app {
+      max-width: 740px;
+      margin: 0 auto;
+      display: grid;
+      gap: 9px;
+    }
+
+    .sheet {
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(255, 252, 247, 0.68), rgba(247, 236, 224, 0.92)),
+        var(--paper);
+      border-radius: 22px;
+      padding: 13px 16px;
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.56);
+    }
+
+    .hero {
+      text-align: center;
+      display: grid;
+      gap: 6px;
+      justify-items: center;
+      padding: 12px 14px 14px;
+    }
+
+    .title-frame {
+      position: relative;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 5px 22px;
+      background: var(--paper-hi);
+      box-shadow: 0 4px 0 rgba(58, 43, 36, 0.09);
+    }
+
+    .title-frame h1 {
+      margin: 0;
+      font-family: "Noto Serif Devanagari", "Mukta", serif;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: 0.01em;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 50ch;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.35;
+    }
+
+    .logo-wrap {
+      margin-top: 6px;
+      width: 220px;
+      height: 150px;
+      display: grid;
+      place-items: center;
+      overflow: visible;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transform: none;
+      filter: drop-shadow(0 5px 10px rgba(42, 32, 27, 0.14));
+      display: block;
+    }
+
+    .logo-label {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .logo-label::before,
+    .logo-label::after {
+      content: "";
+      width: 20px;
+      height: 1px;
+      background: rgba(184, 74, 57, 0.42);
+    }
+
+    .search-stack {
+      display: grid;
+      gap: 8px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--paper-hi);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 4px 6px 4px 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-icon {
+      color: var(--muted);
+      font-size: 1.15rem;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 1.02rem;
+      color: var(--ink);
+      padding: 8px 4px;
+      outline: none;
+    }
+
+    .search-box input::placeholder { color: #8c786e; }
+
+    .btn-clear {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1.15rem;
+      line-height: 1;
+      padding: 4px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .btn-clear.visible { display: inline-flex; }
+    .btn-clear:hover { background: var(--accent-soft); color: var(--ink); }
+
+    .btn-find {
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fffaf4;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 9px 18px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn-find:hover { background: var(--accent-deep); }
+    .btn-find:active { transform: translateY(1px); }
+
+    .btn-ghost {
+      border: 1px solid var(--line-soft);
+      background: var(--paper-hi);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .chips-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .chips-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid rgba(184, 74, 57, 0.24);
+      background: var(--paper-hi);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 13px;
+      font-family: "Noto Serif Devanagari", "Mukta", serif;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .chip:hover,
+    .chip.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fffaf4;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px;
+      color: var(--muted);
+      font-size: 0.91rem;
+    }
+
+    .meta-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .matches-count {
+      font-family: "Noto Serif Devanagari", "Mukta", serif;
+      font-size: 1.04rem;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .matches-count span {
+      color: var(--accent);
+      border-bottom: 1.5px solid var(--accent);
+      padding: 0 4px;
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 8px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 20px 16px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .result-card {
+      width: 100%;
+      text-align: left;
+      background: var(--paper-hi);
+      border: 1.5px solid var(--line-soft);
+      border-radius: 16px;
+      padding: 11px 15px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+    }
+
+    .result-card:hover {
+      border-color: rgba(58, 43, 36, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .result-card[aria-expanded="true"] {
+      grid-column: 1 / -1;
+      border-color: var(--accent);
+      box-shadow: 0 10px 22px rgba(42, 32, 27, 0.09);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .word-group {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .word {
+      font-family: "Noto Serif Devanagari", "Mukta", serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+    }
+
+    .qafiya-tag {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .meaning-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .result-card[aria-expanded="true"] .meaning-wrap {
+      
