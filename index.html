@@ -407,6 +407,16 @@
       color: #3a2d27;
     }
 
+    .pagination-bar {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
     .footer {
       text-align: center;
       display: grid;
@@ -510,11 +520,16 @@
   </main>
 
   <script>
+    const PAGE_SIZE = 250;
     let words = [];
     let r2Buckets = {};
     const meanings = {};
     let meaningsReady = false;
     let allExpanded = false;
+    let currentMatches = [];
+    let renderedCount = 0;
+
+    const nepaliCollator = new Intl.Collator(["ne", "hi"], { sensitivity: "base" });
 
     const SOUND_FOLD = {
       "ण": "न",
@@ -628,12 +643,65 @@
       });
     }
 
+    function renderCardsBatch(limitToAdd) {
+      const existingBar = resultsEl.querySelector(".pagination-bar");
+      if (existingBar) existingBar.remove();
+
+      const nextEnd = Math.min(currentMatches.length, renderedCount + limitToAdd);
+      const slice = currentMatches.slice(renderedCount, nextEnd);
+      renderedCount = nextEnd;
+
+      const html = slice.map((w) => {
+        const def = meanings[w] || (meaningsReady
+          ? "शब्दकोशमा अर्थ भेटिएन।"
+          : "अर्थ लोड हुँदैछ — एकछिनमा फेरि थिच्नुहोस्।");
+        const wKey = computeR2Key(w);
+        const expanded = allExpanded ? "true" : "false";
+        const badgeText = allExpanded ? "लुकाउनुहोस्" : "अर्थ";
+
+        return `
+          <button class="result-card" type="button" aria-expanded="${expanded}" data-word="${escapeHtml(w)}">
+            <div class="card-head">
+              <div class="word-group">
+                <span class="word">${escapeHtml(w)}</span>
+                ${wKey ? `<span class="qafiya-tag">/${escapeHtml(wKey)}</span>` : ""}
+              </div>
+              <span class="badge">${badgeText}</span>
+            </div>
+            <div class="meaning-wrap">
+              <div class="meaning-inner">
+                <div class="meaning-body">${escapeHtml(def)}</div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      resultsEl.insertAdjacentHTML("beforeend", html);
+
+      if (renderedCount < currentMatches.length) {
+        const remaining = currentMatches.length - renderedCount;
+        resultsEl.insertAdjacentHTML("beforeend", `
+          <div class="pagination-bar">
+            <button id="showMoreBtn" class="btn-ghost" type="button">
+              थप ${Math.min(PAGE_SIZE, remaining).toLocaleString()} शब्द देखाउनुहोस्
+            </button>
+            <button id="showAllBtn" class="btn-ghost" type="button">
+              सबै बाँकी (${remaining.toLocaleString()}) देखाउनुहोस्
+            </button>
+          </div>
+        `);
+      }
+    }
+
     function runSearch() {
       const rawQuery = norm(qafiyaInput.value);
       const radif = norm(radifInput.value);
       syncClearBtn();
       syncActiveChip(rawQuery);
       allExpanded = false;
+      currentMatches = [];
+      renderedCount = 0;
 
       if (!rawQuery) {
         setCount("—");
@@ -653,7 +721,6 @@
         if (radif && !w.endsWith(radif)) continue;
         seen.add(w);
         matches.push(w);
-        if (matches.length >= 250) break;
       }
 
       if (!matches.length) {
@@ -665,13 +732,15 @@
           if (foldSound(base).endsWith(foldedQuery)) {
             seen.add(w);
             matches.push(w);
-            if (matches.length >= 250) break;
           }
         }
       }
 
-      setCount(matches.length === 250 ? "250+" : String(matches.length));
-      dictStatusEl.textContent = key ? `काफिया समूह: ${key}` : "अर्थ हेर्न शब्द थिच्नुहोस्";
+      matches.sort((a, b) => nepaliCollator.compare(a, b));
+      currentMatches = matches;
+
+      setCount(matches.length.toLocaleString());
+      dictStatusEl.textContent = key ? `काफिया समूह: ${key} · वर्णानुक्रम` : "वर्णानुक्रम";
       toggleAllBtn.hidden = matches.length === 0;
       toggleAllBtn.textContent = "सबै अर्थ खोल्नुहोस्";
 
@@ -680,32 +749,20 @@
         return;
       }
 
-      resultsEl.innerHTML = matches.map((w) => {
-        const def = meanings[w] || (meaningsReady
-          ? "शब्दकोशमा अर्थ भेटिएन।"
-          : "अर्थ लोड हुँदैछ — एकछिनमा फेरि थिच्नुहोस्।");
-        const wKey = computeR2Key(w);
-
-        return `
-          <button class="result-card" type="button" aria-expanded="false" data-word="${escapeHtml(w)}">
-            <div class="card-head">
-              <div class="word-group">
-                <span class="word">${escapeHtml(w)}</span>
-                ${wKey ? `<span class="qafiya-tag">/${escapeHtml(wKey)}</span>` : ""}
-              </div>
-              <span class="badge">अर्थ</span>
-            </div>
-            <div class="meaning-wrap">
-              <div class="meaning-inner">
-                <div class="meaning-body">${escapeHtml(def)}</div>
-              </div>
-            </div>
-          </button>
-        `;
-      }).join("");
+      resultsEl.innerHTML = "";
+      renderCardsBatch(PAGE_SIZE);
     }
 
     resultsEl.addEventListener("click", (e) => {
+      if (e.target.closest("#showMoreBtn")) {
+        renderCardsBatch(PAGE_SIZE);
+        return;
+      }
+      if (e.target.closest("#showAllBtn")) {
+        renderCardsBatch(currentMatches.length - renderedCount);
+        return;
+      }
+
       const card = e.target.closest(".result-card");
       if (!card) return;
       const expanded = card.getAttribute("aria-expanded") === "true";
@@ -715,6 +772,9 @@
     });
 
     toggleAllBtn.addEventListener("click", () => {
+      if (renderedCount < currentMatches.length) {
+        renderCardsBatch(currentMatches.length - renderedCount);
+      }
       allExpanded = !allExpanded;
       resultsEl.querySelectorAll(".result-card").forEach((card) => {
         card.setAttribute("aria-expanded", String(allExpanded));
