@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="ne">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>काफिया शब्दकोश — Nepali Qafiya Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Noto+Serif+Devanagari:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --outer-left: #b9a482;
+      --outer-right: #b58d82;
+      --card-bg: #f6ebe0;
+      --card-elevated: #fff9f2;
+      --ink: #2c211c;
+      --muted: #6e5b52;
+      --line: #3b2d26;
+      --line-soft: rgba(59, 45, 38, 0.18);
+      --accent: #b84a39;
+      --accent-soft: rgba(184, 74, 57, 0.10);
+      --shadow: 0 18px 40px rgba(44, 33, 28, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: "Mukta", "Noto Serif Devanagari", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 244, 224, 0.35), transparent 45%),
+        linear-gradient(125deg, var(--outer-left) 0%, #b89882 52%, var(--outer-right) 100%);
+      padding: 24px 14px 52px;
+    }
+
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .sheet {
+      background: var(--card-bg);
+      border-radius: 26px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .hero {
+      text-align: center;
+      display: grid;
+      gap: 14px;
+      justify-items: center;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(184, 74, 57, 0.28);
+      background: rgba(255, 251, 246, 0.75);
+      color: var(--accent);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .title-frame {
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 10px 28px;
+      background: var(--card-elevated);
+      box-shadow: 0 6px 0 rgba(59, 45, 38, 0.08);
+    }
+
+    .title-frame h1 {
+      margin: 0;
+      font-family: "Noto Serif Devanagari", "Mukta", serif;
+      font-size: clamp(1.75rem, 5.5vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 44ch;
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.55;
+    }
+
+    .logo-badge {
+      margin-top: 4px;
+      width: 148px;
+      height: 148px;
+      border-radius: 999px;
+      border: 2px solid var(--line);
+      background: #ffffff;
+      padding: 10px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 24px rgba(44, 33, 28, 0.12);
+      position: relative;
+    }
+
+    .logo-badge::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 999px;
+      border: 1.5px dashed rgba(184, 74, 57, 0.45);
+      pointer-events: none;
+    }
+
+    .logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 999px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .search-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-elevated);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 6px 8px 6px 16px;
+    }
+
+    .search-icon {
+      color: var(--muted);
+      font-size: 1.2rem;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 1.06rem;
+      color: var(--ink);
+      padding: 10px 4px;
+      outline: none;
+    }
+
+    .search-box input::placeholder { color: #8b776d; }
+
+    .radif-input {
+      width: 100%;
+      border: 1.5px solid var(--line-soft);
+      background: var(--card-elevated);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .radif-input:focus,
+    .search-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .btn-find {
+      border: none;
+      border-radius: 13px;
+      background: var(--accent);
+      color: #fffaf4;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      padding: 11px 18px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-find:hover { filter: brightness(1.06); }
+
+    .chips-label {
+      margin: 4px 0 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 1px solid rgba(184, 74, 57, 0.25);
+      background: var(--card-elevated);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 15px;
+      font-family: "Noto Serif Devanagari", "Mukta", serif;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .matches-count {
+      font-family: "Noto Serif Devanagari", "Mukta", serif;
+      font-size: 1.08rem;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .matches-count span {
+      color: var(--accent);
+      border-bottom: 1.5px solid var(--accent);
+      padding: 0 5px;
+    }
+
+    .results {
+      display: grid;
+      gap: 10px;
+    }
+
+    .result-card {
+      width: 100%;
+      text-align: left;
+      background: var(--card-elevated);
+      border: 1.5px solid var(--line-soft);
+      border-radius: 18px;
+      padding: 14px 18px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .result-card:hover { border-color: var(--line); }
+
+    .result-card[aria-expanded="true"] {
+      border-color: var(--accent);
+      box-shadow: 0 10px 24px rgba(44, 33, 28, 0.10);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .word {
+      font-family: "Noto Serif Devanagari", "Mukta", serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .meaning-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .result-card[aria-expanded="true"] .meaning-wrap {
+      grid-template-rows: 1fr;
+    }
+
+    .meaning-inner { overflow: hidden; }
+
+    .meaning-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line-soft);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: #3a2d27;
+    }
+
+    .footer {
+      text-align: center;
+      display: grid;
+      gap: 6px;
+      justify-items: center;
+    }
+
+    .tagline {
+      margin: 0;
+      font-family: "Noto Serif Devanagari", "Mukta", serif;
+      font-size: 1.18rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .credit {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .credit strong { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="sheet hero">
+      <div class="kicker">हिमाली काव्य कोष • Rhyme &amp; Lexicon</div>
+      <div class="title-frame">
+        <h1>काफिया शब्दकोश</h1>
+      </div>
+      <p class="subtitle">
+        नेपाली गजल, कविता र काफिया अनुसार शब्द खोज्नुहोस् — विस्तारित अर्थसहित।
+      </p>
+      <div class="logo-badge">
+        <img src="./org-logo.png" alt="गजल यात्रा Logo" onerror="this.style.opacity='0.3'" />
+      </div>
+      <div class="logo-label">Logo</div>
+    </section>
+
+    <section class="sheet search-stack" aria-label="Search Qafiya">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          id="qafiya"
+          type="text"
+          placeholder="Search शब्द वा काफिया (e.g. काल, मान, निर्माण, ाल)"
+          autocomplete="off"
+        />
+        <button id="searchBtn" class="btn-find" type="button">Search</button>
+      </div>
+
+      <input
+        id="radif"
+        class="radif-input"
+        type="text"
+        placeholder="Optional radif to strip before matching (e.g. छ, मा, को)"
+        autocomplete="off"
+      />
+
+      <div>
+        <div class="chips-label">द्रुत छनोट:</div>
+        <div class="chips" id="chips">
+          <button class="chip" type="button" data-q="यात्रा">यात्रा</button>
+          <button class="chip" type="button" data-q="मन">मन</button>
+          <button class="chip" type="button" data-q="रात">रात</button>
+          <button class="chip" type="button" data-q="आकाश">आकाश</button>
+          <button class="chip" type="button" data-q="प्रेम">प्रेम</button>
+          <button class="chip" type="button" data-q="गीत">गीत</button>
+          <button class="chip" type="button" data-q="फूल">फूल</button>
+          <button class="chip" type="button" data-q="नदी">नदी</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="meta-bar">
+      <div id="matchesCount" class="matches-count">Showing <span>—</span> Matches</div>
+      <div id="dictStatus">Loading dictionary…</div>
+    </div>
+
+    <section id="results" class="results" aria-live="polite"></section>
+
+    <footer class="sheet footer">
+      <p class="tagline">गजल यात्रा.. अविरल यात्रा..</p>
+      <div class="credit">Designed by <strong>Pawan Lamichhane</strong></div>
+    </footer>
+  </main>
+
+  <script>
+    let words = [];
+    let r2Buckets = {};
+    const meanings = {};
+    let meaningsReady = false;
+
+    const SOUND_FOLD = {
+      "ण": "न",
+      "श": "स",
+      "ष": "स",
+      "ई": "इ",
+      "ी": "ि",
+      "ऊ": "उ",
+      "ू": "ु"
+    };
+    const VOWEL_MARKS = /[\u0900-\u0903\u093C\u093E-\u094D\u0951-\u0957\u0962-\u0963अआइउऋएऐओऔ]/g;
+    const MARK_TEST = /[\u0900-\u0903\u093C\u093E-\u094D\u0951-\u0957\u0962-\u0963]/;
+    const CONS_TEST = /[\u0915-\u0939\u0958-\u095F]/;
+
+    const norm = (s) => (s || "").normalize("NFC").trim();
+    const foldSound = (s) => norm(s).replace(/[णशषईीऊू]/g, (ch) => SOUND_FOLD[ch] || ch);
+
+    function toAksharas(text) {
+      const s = norm(text);
+      const out = [];
+      let i = 0;
+      while (i < s.length) {
+        const start = i;
+        i += 1;
+        while (i < s.length && MARK_TEST.test(s[i])) {
+          if (s[i] === "\u094D" && i + 1 < s.length && CONS_TEST.test(s[i + 1])) {
+            i += 2;
+          } else {
+            i += 1;
+          }
+        }
+        out.push(s.slice(start, i));
+      }
+      return out;
+    }
+
+    function computeR2Key(word) {
+      const units = toAksharas(foldSound(word));
+      if (!units.length) return "";
+      if (units.length === 1) return units[0];
+      const prev = units[units.length - 2];
+      const last = units[units.length - 1];
+      const vowelPart = (prev.match(VOWEL_MARKS) || []).join("") || "अ";
+      return `${vowelPart}${last}`;
+    }
+
+    const escapeHtml = (s) => String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+    const matchesCountEl = document.getElementById("matchesCount");
+    const dictStatusEl = document.getElementById("dictStatus");
+    const resultsEl = document.getElementById("results");
+
+    function setCount(label) {
+      matchesCountEl.innerHTML = `Showing <span>${escapeHtml(label)}</span> Matches`;
+    }
+
+    Promise.all([
+      fetch("./radif_words.json").then((r) => r.json()),
+      fetch("./qafiya_r2.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+      fetch("./meanings_manifest.json").then((r) => (r.ok ? r.json() : [])).catch(() => [])
+    ]).then(async ([wordList, buckets, chunks]) => {
+      words = wordList;
+      r2Buckets = buckets;
+      dictStatusEl.textContent = `${words.length.toLocaleString()} words · loading meanings…`;
+
+      for (const file of chunks) {
+        try {
+          const part = await fetch("./" + file).then((r) => r.json());
+          Object.assign(meanings, part);
+        } catch (_) {}
+      }
+
+      meaningsReady = true;
+      dictStatusEl.textContent = `${words.length.toLocaleString()} words · ${Object.keys(meanings).length.toLocaleString()} meanings`;
+    }).catch(() => {
+      dictStatusEl.textContent = "Could not load dictionary JSON files.";
+    });
+
+    function runSearch() {
+      const rawQuery = norm(document.getElementById("qafiya").value);
+      const radif = norm(document.getElementById("radif").value);
+
+      if (!rawQuery) {
+        setCount("—");
+        resultsEl.innerHTML = "";
+        return;
+      }
+
+      const key = computeR2Key(rawQuery);
+      const bucketIds = r2Buckets[key] || [];
+      const matches = [];
+      const seen = new Set();
+
+      for (const id of bucketIds) {
+        const w = words[id];
+        if (!w || seen.has(w)) continue;
+        if (radif && !w.endsWith(radif)) continue;
+        seen.add(w);
+        matches.push(w);
+        if (matches.length >= 250) break;
+      }
+
+      // Fallback if user typed a bare tail like "ाल" or "ान"
+      if (!matches.length) {
+        const foldedQuery = foldSound(rawQuery);
+        for (const w of words) {
+          if (seen.has(w)) continue;
+          if (radif && !w.endsWith(radif)) continue;
+          const base = radif ? w.slice(0, w.length - radif.length) : w;
+          if (foldSound(base).endsWith(foldedQuery)) {
+            seen.add(w);
+            matches.push(w);
+            if (matches.length >= 250) break;
+          }
+        }
+      }
+
+      setCount(matches.length === 250 ? "250+" : String(matches.length));
+      dictStatusEl.textContent = key ? `Bucket: ${key} · tap any word for meaning` : "Tap any word for meaning";
+
+      resultsEl.innerHTML = matches.map((w) => {
+        const def = meanings[w] || (meaningsReady
+          ? "Meaning not found in dictionary chunks."
+          : "Meanings are still loading—tap again in a second.");
+
+        return `
+          <button class="result-card" type="button" aria-expanded="false">
+            <div class="card-head">
+              <span class="word">${escapeHtml(w)}</span>
+              <span class="badge">Meaning</span>
+            </div>
+            <div class="meaning-wrap">
+              <div class="meaning-inner">
+                <div class="meaning-body">${escapeHtml(def)}</div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    resultsEl.addEventListener("click", (e) => {
+      const card = e.target.closest(".result-card");
+      if (!card) return;
+      const expanded = card.getAttribute("aria-expanded") === "true";
+      card.setAttribute("aria-expanded", String(!expanded));
+      const badge = card.querySelector(".badge");
+      if (badge) badge.textContent = expanded ? "Meaning" : "Hide";
+    });
+
+    document.getElementById("chips").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      document.getElementById("qafiya").value = chip.dataset.q || chip.textContent.trim();
+      runSearch();
+    });
+
+    document.getElementById("searchBtn").addEventListener("click", runSearch);
+    document.getElementById("qafiya").addEventListener("keydown", (e) => e.key === "Enter" && runSearch());
+    document.getElementById("radif").addEventListener("keydown", (e) => e.key === "Enter" && runSearch());
+  </script>
+</body>
+</html>
