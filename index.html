@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>काफिया शब्दकोश — Nepali Qafiya Finder</title>
+  <title>काफिया शब्दकोश — गजल यात्रा</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Noto+Serif+Devanagari:wght@500;700&display=swap" rel="stylesheet" />
@@ -57,21 +57,6 @@
       justify-items: center;
     }
 
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(184, 74, 57, 0.28);
-      background: rgba(255, 251, 246, 0.75);
-      color: var(--accent);
-      font-size: 0.86rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
     .title-frame {
       border: 2px solid var(--line);
       border-radius: 18px;
@@ -91,16 +76,16 @@
 
     .subtitle {
       margin: 0;
-      max-width: 44ch;
+      max-width: 46ch;
       color: var(--muted);
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       line-height: 1.55;
     }
 
     .logo-badge {
       margin-top: 4px;
-      width: 148px;
-      height: 148px;
+      width: 156px;
+      height: 156px;
       border-radius: 999px;
       border: 2px solid var(--line);
       background: #ffffff;
@@ -109,6 +94,7 @@
       place-items: center;
       box-shadow: 0 10px 24px rgba(44, 33, 28, 0.12);
       position: relative;
+      overflow: hidden;
     }
 
     .logo-badge::before {
@@ -118,6 +104,7 @@
       border-radius: 999px;
       border: 1.5px dashed rgba(184, 74, 57, 0.45);
       pointer-events: none;
+      z-index: 2;
     }
 
     .logo-badge img {
@@ -130,10 +117,9 @@
     }
 
     .logo-label {
-      font-size: 0.78rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--muted);
+      font-size: 0.92rem;
+      letter-spacing: 0.12em;
+      color: var(--accent);
       font-weight: 700;
     }
 
@@ -298,11 +284,11 @@
     }
 
     .badge {
-      font-size: 0.82rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 4px 11px;
+      padding: 4px 12px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -354,17 +340,16 @@
 <body>
   <main class="app">
     <section class="sheet hero">
-      <div class="kicker">हिमाली काव्य कोष • Rhyme &amp; Lexicon</div>
       <div class="title-frame">
         <h1>काफिया शब्दकोश</h1>
       </div>
       <p class="subtitle">
-        नेपाली गजल, कविता र काफिया अनुसार शब्द खोज्नुहोस् — विस्तारित अर्थसहित।
+        नेपाली गजलको काफिया अनुसार शब्द खोज्नुहोस् — विस्तारित अर्थसहित।
       </p>
       <div class="logo-badge">
-        <img src="./org-logo.png" alt="गजल यात्रा Logo" onerror="this.style.opacity='0.3'" />
+        <img src="./org-logo.png" alt="गजल यात्रा" onerror="this.style.display='none'" />
       </div>
-      <div class="logo-label">Logo</div>
+      <div class="logo-label">Rhyme &amp; Smile</div>
     </section>
 
     <section class="sheet search-stack" aria-label="Search Qafiya">
@@ -373,17 +358,17 @@
         <input
           id="qafiya"
           type="text"
-          placeholder="Search शब्द वा काफिया (e.g. काल, मान, निर्माण, ाल)"
+          placeholder="शब्द वा काफिया खोज्नुहोस् (जस्तै: काल, मान, निर्माण, ाल)"
           autocomplete="off"
         />
-        <button id="searchBtn" class="btn-find" type="button">Search</button>
+        <button id="searchBtn" class="btn-find" type="button">खोज्नुहोस्</button>
       </div>
 
       <input
         id="radif"
         class="radif-input"
         type="text"
-        placeholder="Optional radif to strip before matching (e.g. छ, मा, को)"
+        placeholder="ऐच्छिक रदीफ (जस्तै: छ, मा, को)"
         autocomplete="off"
       />
 
@@ -404,7 +389,7 @@
 
     <div class="meta-bar">
       <div id="matchesCount" class="matches-count">Showing <span>—</span> Matches</div>
-      <div id="dictStatus">Loading dictionary…</div>
+      <div id="dictStatus">शब्दकोश लोड हुँदैछ…</div>
     </div>
 
     <section id="results" class="results" aria-live="polite"></section>
@@ -487,7 +472,7 @@
     ]).then(async ([wordList, buckets, chunks]) => {
       words = wordList;
       r2Buckets = buckets;
-      dictStatusEl.textContent = `${words.length.toLocaleString()} words · loading meanings…`;
+      dictStatusEl.textContent = `${words.length.toLocaleString()} शब्द · अर्थ लोड हुँदैछ…`;
 
       for (const file of chunks) {
         try {
@@ -497,9 +482,9 @@
       }
 
       meaningsReady = true;
-      dictStatusEl.textContent = `${words.length.toLocaleString()} words · ${Object.keys(meanings).length.toLocaleString()} meanings`;
+      dictStatusEl.textContent = `${words.length.toLocaleString()} शब्द · ${Object.keys(meanings).length.toLocaleString()} अर्थ`;
     }).catch(() => {
-      dictStatusEl.textContent = "Could not load dictionary JSON files.";
+      dictStatusEl.textContent = "शब्दकोश फाइलहरू लोड गर्न सकिएन।";
     });
 
     function runSearch() {
@@ -526,7 +511,6 @@
         if (matches.length >= 250) break;
       }
 
-      // Fallback if user typed a bare tail like "ाल" or "ान"
       if (!matches.length) {
         const foldedQuery = foldSound(rawQuery);
         for (const w of words) {
@@ -542,18 +526,18 @@
       }
 
       setCount(matches.length === 250 ? "250+" : String(matches.length));
-      dictStatusEl.textContent = key ? `Bucket: ${key} · tap any word for meaning` : "Tap any word for meaning";
+      dictStatusEl.textContent = key ? `काफिया समूह: ${key} · अर्थ हेर्न शब्द थिच्नुहोस्` : "अर्थ हेर्न शब्द थिच्नुहोस्";
 
       resultsEl.innerHTML = matches.map((w) => {
         const def = meanings[w] || (meaningsReady
-          ? "Meaning not found in dictionary chunks."
-          : "Meanings are still loading—tap again in a second.");
+          ? "शब्दकोशमा अर्थ भेटिएन।"
+          : "अर्थ लोड हुँदैछ — एकछिनमा फेरि थिच्नुहोस्।");
 
         return `
           <button class="result-card" type="button" aria-expanded="false">
             <div class="card-head">
               <span class="word">${escapeHtml(w)}</span>
-              <span class="badge">Meaning</span>
+              <span class="badge">अर्थ</span>
             </div>
             <div class="meaning-wrap">
               <div class="meaning-inner">
@@ -571,7 +555,7 @@
       const expanded = card.getAttribute("aria-expanded") === "true";
       card.setAttribute("aria-expanded", String(!expanded));
       const badge = card.querySelector(".badge");
-      if (badge) badge.textContent = expanded ? "Meaning" : "Hide";
+      if (badge) badge.textContent = expanded ? "अर्थ" : "लुकाउनुहोस्";
     });
 
     document.getElementById("chips").addEventListener("click", (e) => {
