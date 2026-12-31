@@ -10,6 +10,10 @@
   <meta property="og:description" content="नेपाली गजलको काफिया अनुसार शब्द खोज्नुहोस् — विस्तारित अर्थसहित। Rhyme &amp; Smile." />
   <meta property="og:image" content="https://englishyatra55.github.io/nepali-kafiya/org-logo.png.png" />
   <meta property="og:image:alt" content="गजल यात्रा — काफिया शब्दकोश" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="काफिया शब्दकोश — गजल यात्रा" />
+  <meta name="twitter:description" content="नेपाली गजलको काफिया अनुसार शब्द खोज्नुहोस् — विस्तारित अर्थसहित।" />
+  <meta name="twitter:image" content="https://englishyatra55.github.io/nepali-kafiya/org-logo.png.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -45,16 +49,15 @@
     }
 
     .app {
-      max-width: 740px;
+      max-width: 760px;
       margin: 0 auto;
       display: grid;
       gap: 9px;
     }
 
     .sheet {
-      position: relative;
       background:
-        linear-gradient(180deg, rgba(255, 252, 247, 0.68), rgba(247, 236, 224, 0.92)),
+        linear-gradient(180deg, rgba(255, 252, 247, 0.72), rgba(247, 236, 224, 0.94)),
         var(--paper);
       border-radius: 22px;
       padding: 13px 16px;
@@ -71,7 +74,6 @@
     }
 
     .title-frame {
-      position: relative;
       border: 2px solid var(--line);
       border-radius: 16px;
       padding: 5px 22px;
@@ -85,7 +87,6 @@
       font-size: clamp(1.6rem, 5vw, 2.2rem);
       font-weight: 700;
       line-height: 1.12;
-      letter-spacing: 0.01em;
     }
 
     .subtitle {
@@ -99,21 +100,16 @@
     .logo-wrap {
       margin-top: 6px;
       width: 220px;
-      height: 150px;
+      height: 148px;
       display: grid;
       place-items: center;
       overflow: visible;
-      background: transparent;
-      border: none;
-      border-radius: 0;
-      box-shadow: none;
     }
 
     .logo-wrap img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      transform: none;
       filter: drop-shadow(0 5px 10px rgba(42, 32, 27, 0.14));
       display: block;
     }
@@ -139,10 +135,7 @@
       background: rgba(184, 74, 57, 0.42);
     }
 
-    .search-stack {
-      display: grid;
-      gap: 8px;
-    }
+    .search-stack { display: grid; gap: 8px; }
 
     .search-box {
       display: flex;
@@ -152,7 +145,6 @@
       border: 2px solid var(--line);
       border-radius: 16px;
       padding: 4px 6px 4px 14px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .search-box:focus-within {
@@ -160,12 +152,7 @@
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
-    .search-icon {
-      color: var(--muted);
-      font-size: 1.15rem;
-      line-height: 1;
-      user-select: none;
-    }
+    .search-icon { color: var(--muted); font-size: 1.15rem; user-select: none; }
 
     .search-box input {
       flex: 1;
@@ -179,14 +166,11 @@
       outline: none;
     }
 
-    .search-box input::placeholder { color: #8c786e; }
-
     .btn-clear {
       border: none;
       background: transparent;
       color: var(--muted);
       font-size: 1.15rem;
-      line-height: 1;
       padding: 4px 6px;
       border-radius: 8px;
       cursor: pointer;
@@ -194,7 +178,6 @@
     }
 
     .btn-clear.visible { display: inline-flex; }
-    .btn-clear:hover { background: var(--accent-soft); color: var(--ink); }
 
     .btn-find {
       border: none;
@@ -207,11 +190,9 @@
       padding: 9px 18px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.15s ease, transform 0.08s ease;
     }
 
     .btn-find:hover { background: var(--accent-deep); }
-    .btn-find:active { transform: translateY(1px); }
 
     .btn-ghost {
       border: 1px solid var(--line-soft);
@@ -225,10 +206,7 @@
       cursor: pointer;
     }
 
-    .btn-ghost:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
     .chips-head {
       display: flex;
@@ -238,17 +216,8 @@
       margin-bottom: 5px;
     }
 
-    .chips-label {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .chips-label { font-size: 0.88rem; font-weight: 700; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .chip {
       border: 1px solid rgba(184, 74, 57, 0.24);
@@ -259,7 +228,6 @@
       font-family: "Noto Serif Devanagari", "Mukta", serif;
       font-size: 0.94rem;
       cursor: pointer;
-      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
 
     .chip:hover,
@@ -280,12 +248,7 @@
       font-size: 0.91rem;
     }
 
-    .meta-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .meta-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .matches-count {
       font-family: "Noto Serif Devanagari", "Mukta", serif;
@@ -323,13 +286,10 @@
       padding: 11px 15px;
       color: var(--ink);
       cursor: pointer;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .result-card:hover {
-      border-color: rgba(58, 43, 36, 0.42);
-      transform: translateY(-1px);
-    }
+    .result-card:hover { border-color: rgba(58, 43, 36, 0.42); }
 
     .result-card[aria-expanded="true"] {
       grid-column: 1 / -1;
@@ -344,24 +304,11 @@
       gap: 10px;
     }
 
-    .word-group {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      min-width: 0;
-    }
+    .word-group { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+    .word { font-family: "Noto Serif Devanagari", "Mukta", serif; font-size: 1.22rem; font-weight: 700; }
+    .qafiya-tag { font-size: 0.78rem; color: var(--gold); font-weight: 700; }
 
-    .word {
-      font-family: "Noto Serif Devanagari", "Mukta", serif;
-      font-size: 1.22rem;
-      font-weight: 700;
-    }
-
-    .qafiya-tag {
-      font-size: 0.78rem;
-      color: var(--gold);
-      font-weight: 700;
-    }
+    .card-actions { display: flex; align-items: center; gap: 6px; }
 
     .badge {
       font-size: 0.85rem;
@@ -373,11 +320,462 @@
       white-space: nowrap;
     }
 
+    .copy-btn {
+      border: 1px solid var(--line-soft);
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
     .meaning-wrap {
       display: grid;
       grid-template-rows: 0fr;
       transition: grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .result-card[aria-expanded="true"] .meaning-wrap {
-      
+    .result-card[aria-expanded="true"] .meaning-wrap { grid-template-rows: 1fr; }
+    .meaning-inner { overflow: hidden; }
+
+    .meaning-body {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--line-soft);
+      font-size: 0.98rem;
+      line-height: 1.58;
+      color: #3a2d27;
+    }
+
+    .pagination-bar {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #fffaf4;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 50;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .footer {
+      text-align: center;
+      display: grid;
+      gap: 3px;
+      justify-items: center;
+      padding: 12px 16px;
+    }
+
+    .tagline {
+      margin: 0;
+      font-family: "Noto Serif Devanagari", "Mukta", serif;
+      font-size: 1.12rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .credit { color: var(--muted); font-size: 0.92rem; }
+    .credit strong { color: var(--ink); }
+
+    @media (max-width: 560px) { .results { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="sheet hero">
+      <div class="title-frame"><h1>काफिया शब्दकोश</h1></div>
+      <p class="subtitle">नेपाली गजलको काफिया अनुसार शब्द खोज्नुहोस् — विस्तारित अर्थसहित।</p>
+      <div class="logo-wrap">
+        <img src="./org-logo.png.png?v=8" alt="गजल यात्रा" onerror="this.style.display='none'" />
+      </div>
+      <div class="logo-label">Rhyme &amp; Smile</div>
+    </section>
+
+    <section class="sheet search-stack" aria-label="Search Qafiya">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="qafiya" type="text" placeholder="शब्द वा काफिया खोज्नुहोस् (जस्तै: काल, मान, निर्माण, ाल)" autocomplete="off" />
+        <button id="clearBtn" class="btn-clear" type="button" aria-label="Clear search">×</button>
+        <button id="searchBtn" class="btn-find" type="button">खोज्नुहोस्</button>
+      </div>
+
+      <div>
+        <div class="chips-head">
+          <div class="chips-label">द्रुत छनोट:</div>
+          <button id="randomBtn" class="btn-ghost" type="button">अनियमित शब्द</button>
+        </div>
+        <div class="chips" id="chips">
+          <button class="chip" type="button" data-q="यात्रा">यात्रा</button>
+          <button class="chip" type="button" data-q="मन">मन</button>
+          <button class="chip" type="button" data-q="रात">रात</button>
+          <button class="chip" type="button" data-q="आकाश">आकाश</button>
+          <button class="chip" type="button" data-q="प्रेम">प्रेम</button>
+          <button class="chip" type="button" data-q="गीत">गीत</button>
+          <button class="chip" type="button" data-q="फूल">फूल</button>
+          <button class="chip" type="button" data-q="नदी">नदी</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="meta-bar">
+      <div id="matchesCount" class="matches-count">Showing <span>—</span> Matches</div>
+      <div class="meta-actions">
+        <div id="dictStatus">शब्दकोश लोड हुँदैछ…</div>
+        <button id="toggleAllBtn" class="btn-ghost" type="button" hidden>सबै अर्थ खोल्नुहोस्</button>
+      </div>
+    </div>
+
+    <section id="results" class="results" aria-live="polite"></section>
+
+    <footer class="sheet footer">
+      <p class="tagline">गजल यात्रा.. अविरल यात्रा..</p>
+      <div class="credit">Designed by <strong>Pawan Lamichhane</strong></div>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const PAGE_SIZE = 250;
+    let words = [];
+    let r2Buckets = {};
+    const meanings = {};
+    let meaningsReady = false;
+    let allExpanded = false;
+    let currentMatches = [];
+    let renderedCount = 0;
+
+    const nepaliCollator = new Intl.Collator(["ne", "hi"], { sensitivity: "base" });
+    const SOUND_FOLD = { "ण": "न", "श": "स", "ष": "स", "ई": "इ", "ी": "ि", "ऊ": "उ", "ू": "ु" };
+    const VOWEL_MARKS = /[\u0900-\u0903\u093C\u093E-\u094D\u0951-\u0957\u0962-\u0963अआइउऋएऐओऔ]/g;
+    const MARK_TEST = /[\u0900-\u0903\u093C\u093E-\u094D\u0951-\u0957\u0962-\u0963]/;
+    const CONS_TEST = /[\u0915-\u0939\u0958-\u095F]/;
+
+    const norm = (s) => (s || "").normalize("NFC").trim();
+    const foldSound = (s) => norm(s).replace(/[णशषईीऊू]/g, (ch) => SOUND_FOLD[ch] || ch);
+
+    function toAksharas(text) {
+      const s = norm(text);
+      const out = [];
+      let i = 0;
+      while (i < s.length) {
+        const start = i;
+        i += 1;
+        while (i < s.length && MARK_TEST.test(s[i])) {
+          if (s[i] === "\u094D" && i + 1 < s.length && CONS_TEST.test(s[i + 1])) i += 2;
+          else i += 1;
+        }
+        out.push(s.slice(start, i));
+      }
+      return out;
+    }
+
+    function computeR2Key(word) {
+      const units = toAksharas(foldSound(word));
+      if (!units.length) return "";
+      if (units.length === 1) return units[0];
+      const prev = units[units.length - 2];
+      const last = units[units.length - 1];
+      const vowelPart = (prev.match(VOWEL_MARKS) || []).join("") || "अ";
+      return `${vowelPart}${last}`;
+    }
+
+    const escapeHtml = (s) => String(s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    const qafiyaInput = document.getElementById("qafiya");
+    const clearBtn = document.getElementById("clearBtn");
+    const matchesCountEl = document.getElementById("matchesCount");
+    const dictStatusEl = document.getElementById("dictStatus");
+    const toggleAllBtn = document.getElementById("toggleAllBtn");
+    const resultsEl = document.getElementById("results");
+    const chipsEl = document.getElementById("chips");
+    const toastEl = document.getElementById("toast");
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1700);
+    }
+
+    async function fetchJsonSafe(url, fallback) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return fallback;
+        return await res.json();
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function setCount(label) { matchesCountEl.innerHTML = `Showing <span>${escapeHtml(label)}</span> Matches`; }
+    function syncClearBtn() { clearBtn.classList.toggle("visible", Boolean(qafiyaInput.value.trim())); }
+    function syncActiveChip(query) {
+      chipsEl.querySelectorAll(".chip").forEach((chip) => {
+        chip.classList.toggle("active", (chip.dataset.q || chip.textContent.trim()) === query);
+      });
+    }
+
+    function syncUrlQuery(query) {
+      try {
+        const url = new URL(window.location.href);
+        if (query) url.searchParams.set("q", query);
+        else url.searchParams.delete("q");
+        history.replaceState(null, "", url.toString());
+      } catch (_) {}
+    }
+
+    (async function initDict() {
+      const [wordList, buckets, chunks] = await Promise.all([
+        fetchJsonSafe("./radif_words.json", []),
+        fetchJsonSafe("./qafiya_r2.json", {}),
+        fetchJsonSafe("./meanings_manifest.json", [])
+      ]);
+
+      words = Array.isArray(wordList) ? wordList : [];
+      r2Buckets = buckets && typeof buckets === "object" ? buckets : {};
+
+      if (!words.length) {
+        dictStatusEl.textContent = "शब्दकोश फाइलहरू लोड गर्न सकिएन।";
+        return;
+      }
+
+      dictStatusEl.textContent = `${words.length.toLocaleString()} शब्द · अर्थ लोड हुँदैछ…`;
+
+      const initialQ = norm(new URLSearchParams(window.location.search).get("q") || "");
+      if (initialQ) {
+        qafiyaInput.value = initialQ;
+        runSearch({ skipUrl: true });
+      }
+
+      const chunkList = Array.isArray(chunks) ? chunks : [];
+      let loadedParts = 0;
+      const results = await Promise.allSettled(
+        chunkList.map((file) => fetchJsonSafe("./" + String(file).replace(/^\/+/, ""), {}))
+      );
+
+      for (const item of results) {
+        if (item.status === "fulfilled" && item.value && typeof item.value === "object") {
+          Object.assign(meanings, item.value);
+          loadedParts += 1;
+          if (loadedParts % 5 === 0 || loadedParts === chunkList.length) {
+            dictStatusEl.textContent = `${words.length.toLocaleString()} शब्द · अर्थ ${loadedParts}/${chunkList.length}`;
+          }
+        }
+      }
+
+      meaningsReady = true;
+      dictStatusEl.textContent = `${words.length.toLocaleString()} शब्द · ${Object.keys(meanings).length.toLocaleString()} अर्थ`;
+      refreshOpenCards();
+    })();
+
+    function refreshOpenCards() {
+      resultsEl.querySelectorAll(".result-card").forEach((card) => {
+        const w = card.dataset.word;
+        const body = card.querySelector(".meaning-body");
+        if (w && body) {
+          body.textContent = meanings[w] || (meaningsReady ? "शब्दकोशमा अर्थ भेटिएन।" : "अर्थ लोड हुँदैछ — एकछिनमा फेरि थिच्नुहोस्।");
+        }
+      });
+    }
+
+    function renderCardsBatch(limitToAdd) {
+      const existingBar = resultsEl.querySelector(".pagination-bar");
+      if (existingBar) existingBar.remove();
+
+      const nextEnd = Math.min(currentMatches.length, renderedCount + limitToAdd);
+      const slice = currentMatches.slice(renderedCount, nextEnd);
+      renderedCount = nextEnd;
+
+      const html = slice.map((w) => {
+        const def = meanings[w] || (meaningsReady ? "शब्दकोशमा अर्थ भेटिएन।" : "अर्थ लोड हुँदैछ — एकछिनमा फेरि थिच्नुहोस्।");
+        const wKey = computeR2Key(w);
+        const expanded = allExpanded ? "true" : "false";
+        const badgeText = allExpanded ? "लुकाउनुहोस्" : "अर्थ";
+
+        return `
+          <div class="result-card" role="button" tabindex="0" aria-expanded="${expanded}" data-word="${escapeHtml(w)}">
+            <div class="card-head">
+              <div class="word-group">
+                <span class="word">${escapeHtml(w)}</span>
+                ${wKey ? `<span class="qafiya-tag">/${escapeHtml(wKey)}</span>` : ""}
+              </div>
+              <div class="card-actions">
+                <button class="copy-btn" type="button" data-copy="${escapeHtml(w)}">कपी</button>
+                <span class="badge">${badgeText}</span>
+              </div>
+            </div>
+            <div class="meaning-wrap">
+              <div class="meaning-inner">
+                <div class="meaning-body">${escapeHtml(def)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      resultsEl.insertAdjacentHTML("beforeend", html);
+
+      if (renderedCount < currentMatches.length) {
+        const remaining = currentMatches.length - renderedCount;
+        resultsEl.insertAdjacentHTML("beforeend", `
+          <div class="pagination-bar">
+            <button id="showMoreBtn" class="btn-ghost" type="button">थप ${Math.min(PAGE_SIZE, remaining).toLocaleString()} शब्द देखाउनुहोस्</button>
+            <button id="showAllBtn" class="btn-ghost" type="button">सबै बाँकी (${remaining.toLocaleString()}) देखाउनुहोस्</button>
+          </div>
+        `);
+      }
+    }
+
+    function runSearch(opts = {}) {
+      const rawQuery = norm(qafiyaInput.value);
+      syncClearBtn();
+      syncActiveChip(rawQuery);
+      if (!opts.skipUrl) syncUrlQuery(rawQuery);
+
+      allExpanded = false;
+      currentMatches = [];
+      renderedCount = 0;
+
+      if (!rawQuery) {
+        setCount("—");
+        toggleAllBtn.hidden = true;
+        resultsEl.innerHTML = "";
+        return;
+      }
+
+      const key = computeR2Key(rawQuery);
+      const bucketIds = Array.isArray(r2Buckets[key]) ? r2Buckets[key] : [];
+      const matches = [];
+      const seen = new Set();
+
+      for (const id of bucketIds) {
+        const w = words[id];
+        if (!w || seen.has(w)) continue;
+        seen.add(w);
+        matches.push(w);
+      }
+
+      if (!matches.length) {
+        const foldedQuery = foldSound(rawQuery);
+        for (const w of words) {
+          if (seen.has(w)) continue;
+          if (foldSound(w).endsWith(foldedQuery)) {
+            seen.add(w);
+            matches.push(w);
+          }
+        }
+      }
+
+      matches.sort((a, b) => nepaliCollator.compare(a, b));
+      currentMatches = matches;
+
+      setCount(matches.length.toLocaleString());
+      dictStatusEl.textContent = key ? `काफिया समूह: ${key} · वर्णानुक्रम` : "वर्णानुक्रम";
+      toggleAllBtn.hidden = matches.length === 0;
+      toggleAllBtn.textContent = "सबै अर्थ खोल्नुहोस्";
+
+      if (!matches.length) {
+        resultsEl.innerHTML = `<div class="sheet empty-state">“${escapeHtml(rawQuery)}” का लागि मिल्दो काफिया भेटिएन।</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = "";
+      renderCardsBatch(PAGE_SIZE);
+    }
+
+    function toggleCard(card) {
+      if (!card) return;
+      const expanded = card.getAttribute("aria-expanded") === "true";
+      card.setAttribute("aria-expanded", String(!expanded));
+      const badge = card.querySelector(".badge");
+      if (badge) badge.textContent = expanded ? "अर्थ" : "लुकाउनुहोस्";
+    }
+
+    resultsEl.addEventListener("click", async (e) => {
+      if (e.target.closest("#showMoreBtn")) return renderCardsBatch(PAGE_SIZE);
+      if (e.target.closest("#showAllBtn")) return renderCardsBatch(currentMatches.length - renderedCount);
+
+      const copyBtn = e.target.closest(".copy-btn");
+      if (copyBtn) {
+        const text = copyBtn.dataset.copy || "";
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(`“${text}” कपी भयो`);
+        } catch (_) {
+          showToast(text);
+        }
+        return;
+      }
+
+      toggleCard(e.target.closest(".result-card"));
+    });
+
+    resultsEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        const card = e.target.closest(".result-card");
+        if (card && !e.target.closest("button")) {
+          e.preventDefault();
+          toggleCard(card);
+        }
+      }
+    });
+
+    toggleAllBtn.addEventListener("click", () => {
+      if (renderedCount < currentMatches.length) renderCardsBatch(currentMatches.length - renderedCount);
+      allExpanded = !allExpanded;
+      resultsEl.querySelectorAll(".result-card").forEach((card) => {
+        card.setAttribute("aria-expanded", String(allExpanded));
+        const badge = card.querySelector(".badge");
+        if (badge) badge.textContent = allExpanded ? "लुकाउनुहोस्" : "अर्थ";
+      });
+      toggleAllBtn.textContent = allExpanded ? "सबै लुकाउनुहोस्" : "सबै अर्थ खोल्नुहोस्";
+    });
+
+    document.getElementById("randomBtn").addEventListener("click", () => {
+      if (!words.length) return;
+      qafiyaInput.value = words[Math.floor(Math.random() * words.length)];
+      runSearch();
+    });
+
+    clearBtn.addEventListener("click", () => { qafiyaInput.value = ""; runSearch(); qafiyaInput.focus(); });
+    chipsEl.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      qafiyaInput.value = chip.dataset.q || chip.textContent.trim();
+      runSearch();
+    });
+
+    document.getElementById("searchBtn").addEventListener("click", () => runSearch());
+    qafiyaInput.addEventListener("input", syncClearBtn);
+    qafiyaInput.addEventListener("keydown", (e) => e.key === "Enter" && runSearch());
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== qafiyaInput) { e.preventDefault(); qafiyaInput.focus(); }
+    });
+  </script>
+</body>
+</html>
